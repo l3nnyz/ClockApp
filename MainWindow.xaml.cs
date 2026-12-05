@@ -29,6 +29,8 @@ namespace ClockApp
         {
             _vm = new MainViewModel(settings);
             InitializeComponent();
+            FitToWorkArea();
+            SizeChanged += (_, _) => ScaleSelectedClock();
             DataContext = _vm;
             DrawDialTicks();
             Map.Cities = _vm.Cities;
@@ -63,6 +65,25 @@ namespace ClockApp
         }
 
         public void AllowClose() => _allowClose = true;
+
+        private void FitToWorkArea()
+        {
+            const double screenEdgeGap = 40;
+            var workArea = SystemParameters.WorkArea;
+            var availableWidth = workArea.Width - screenEdgeGap;
+            var availableHeight = workArea.Height - screenEdgeGap;
+            MinWidth = Math.Min(MinWidth, availableWidth);
+            MinHeight = Math.Min(MinHeight, availableHeight);
+            Width = Math.Min(Width, availableWidth);
+            Height = Math.Min(Height, availableHeight);
+        }
+
+        private void ScaleSelectedClock()
+        {
+            const double fullSizeHeight = 800, smallestScale = 0.6;
+            var scale = Math.Clamp(ActualHeight / fullSizeHeight, smallestScale, 1);
+            SelectedClockPanel.LayoutTransform = new ScaleTransform(scale, scale);
+        }
 
         private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {

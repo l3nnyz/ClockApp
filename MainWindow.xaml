@@ -195,16 +195,18 @@
         <TabControl x:Name="Tabs" Grid.Row="1" Style="{StaticResource PivotTabControl}"
                     ItemContainerStyle="{StaticResource PivotTab}">
         <TabItem Header="Horloge" Tag="&#xE917;">
+        <ScrollViewer x:Name="CardsScroller" VerticalScrollBarVisibility="Auto" Margin="0,0,-16,0" Padding="0,0,16,0"
+                      AllowDrop="True" PreviewDragOver="CardsScroller_PreviewDragOver">
         <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Style="{StaticResource CardStyle}" Padding="32,28"
                 DataContext="{Binding}">
-            <Grid>
+            <Grid x:Name="SelectedClockPanel">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -349,9 +351,7 @@
             </StackPanel>
         </Grid>
 
-        <ScrollViewer x:Name="CardsScroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-16,0" Padding="0,0,16,0"
-                      AllowDrop="True" PreviewDragOver="CardsScroller_PreviewDragOver">
-            <ItemsControl ItemsSource="{Binding Cities}" Margin="0,0,0,24">
+            <ItemsControl Grid.Row="2" ItemsSource="{Binding Cities}" Margin="0,0,0,24">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel />
@@ -443,8 +443,8 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </ScrollViewer>
         </Grid>
+        </ScrollViewer>
         </TabItem>
 
         <TabItem Header="Carte" Tag="&#xE909;">
