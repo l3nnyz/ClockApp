@@ -41,3 +41,7 @@ Nécessite Windows et le SDK .NET 10.
 ## À faire
 
 - [ ] Setup d'installation
+
+## Licence
+
+Distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
